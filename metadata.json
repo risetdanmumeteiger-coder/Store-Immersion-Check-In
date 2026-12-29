@@ -1,0 +1,6 @@
+{
+  "name": "EIGER Store Immersion Analytics Hub",
+  "description": "Dasbor analitik publik real-time untuk memantau kesiapan toko, perbandingan kunjungan K1 vs K2, verifikasi foto lapangan, dan wawasan kualitatif Mystery Shopper EIGER dari Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
