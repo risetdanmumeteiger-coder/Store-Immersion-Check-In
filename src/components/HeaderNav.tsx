@@ -17,16 +17,21 @@ interface HeaderNavProps {
 }
 
 const PAGES: { id: TabId; label: string }[] = [
-  { id: 'dashboard', label: 'Dasbor Utama' },
+  { id: 'overview', label: 'Ringkasan & Perbandingan' },
+  { id: 'store-insights', label: 'Profil Store & Temuan' },
   { id: 'qa', label: 'Audit QA & Data' },
 ];
 
-const QUICK_SECTIONS: { id: string; label: string }[] = [
-  { id: 'ringkasan-eksekutif', label: 'Ringkasan' },
-  { id: 'perbandingan-k1-k2', label: 'K1 vs K2' },
-  { id: 'profil-store', label: 'Profil & Foto' },
-  { id: 'analisis-temuan', label: 'Temuan & Wordcloud' },
-];
+const QUICK_SECTIONS_BY_TAB: Partial<Record<TabId, { id: string; label: string }[]>> = {
+  overview: [
+    { id: 'ringkasan-eksekutif', label: 'Ringkasan' },
+    { id: 'perbandingan-k1-k2', label: 'Perbandingan' },
+  ],
+  'store-insights': [
+    { id: 'profil-store', label: 'Profil & Foto' },
+    { id: 'analisis-temuan', label: 'Temuan & Wordcloud' },
+  ],
+};
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   activeTab,
@@ -106,7 +111,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           </div>
         </div>
 
-        {/* Navigation Row: 2 Pages + Quick-Jump Section Links on Dasbor Utama */}
+        {/* Navigation Row: 3 Pages + Context-Aware Quick-Jump Links */}
         <div className="flex items-center justify-between gap-4 overflow-x-auto -mb-px scrollbar-none">
           <nav aria-label="Navigasi halaman utama" className="flex items-center gap-1 sm:gap-2 shrink-0">
             {PAGES.map((page) => {
@@ -130,12 +135,12 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             })}
           </nav>
 
-          {activeTab === 'dashboard' && onJumpSection && (
+          {QUICK_SECTIONS_BY_TAB[activeTab] && onJumpSection && (
             <nav
               aria-label="Lompat ke bagian"
               className="hidden md:flex items-center gap-4 text-xs text-slate-500 shrink-0 py-2"
             >
-              {QUICK_SECTIONS.map((sec) => (
+              {QUICK_SECTIONS_BY_TAB[activeTab]!.map((sec) => (
                 <button
                   key={sec.id}
                   type="button"

@@ -33,7 +33,7 @@ export default function App() {
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<TabId>('dashboard');
+  const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
   const [scoreBandFilter, setScoreBandFilter] = useState<ScoreBand | ''>('');
   const [selectedDate, setSelectedDate] = useState<string>('');
@@ -147,8 +147,12 @@ export default function App() {
 
   const handleJumpSection = useCallback(
     (sectionId: string) => {
-      if (activeTab !== 'dashboard') {
-        setActiveTab('dashboard');
+      const targetTab: TabId =
+        sectionId === 'profil-store' || sectionId === 'analisis-temuan'
+          ? 'store-insights'
+          : 'overview';
+      if (activeTab !== targetTab) {
+        setActiveTab(targetTab);
         window.setTimeout(() => scrollToSection(sectionId), 60);
       } else {
         scrollToSection(sectionId);
@@ -162,8 +166,8 @@ export default function App() {
       setDeepDiveStoreId(storeId);
       setDeepDiveVisitId(visitId || '');
       setWordCloudStoreId(storeId);
-      if (activeTab !== 'dashboard') {
-        setActiveTab('dashboard');
+      if (activeTab !== 'store-insights') {
+        setActiveTab('store-insights');
         window.setTimeout(() => scrollToSection('profil-store'), 80);
       } else {
         scrollToSection('profil-store');
@@ -291,14 +295,14 @@ export default function App() {
         {isLoading && !dataset ? (
           <SkeletonLoader />
         ) : dataset ? (
-          activeTab === 'dashboard' ? (
+          activeTab === 'overview' ? (
             <div className="space-y-12">
               {/* Section 1: Ringkasan Eksekutif */}
               <section id="ringkasan-eksekutif" className="scroll-mt-24 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
                   <div>
                     <h2 className="text-lg font-bold tracking-tight text-slate-900">
-                      01. Ringkasan Eksekutif
+                      Ringkasan Eksekutif
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Performa nasional Store Immersion Index, 14 indikator operasional, matriks kota, dampak traffic, dan watchlist prioritas
@@ -332,7 +336,7 @@ export default function App() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
                   <div>
                     <h2 className="text-lg font-bold tracking-tight text-slate-900">
-                      02. Perbandingan K1 vs K2 & Progresi Siklus
+                      Perbandingan K1 vs K2 & Progresi Siklus
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Evaluasi before-vs-after untuk store dengan kunjungan berulang lengkap dengan perbandingan foto berdampingan
@@ -346,16 +350,15 @@ export default function App() {
                   onJumpToStore={(id) => handleSelectStore(id)}
                 />
               </section>
-
+            </div>
+          ) : activeTab === 'store-insights' ? (
+            <div className="space-y-12">
               {/* Section 3: Profil Store & Galeri Foto */}
-              <section
-                id="profil-store"
-                className="scroll-mt-24 pt-10 border-t border-slate-200 space-y-3"
-              >
+              <section id="profil-store" className="scroll-mt-24 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
                   <div>
                     <h2 className="text-lg font-bold tracking-tight text-slate-900">
-                      03. Profil Store & Galeri Bukti Lapangan
+                      Profil Store & Galeri Bukti Lapangan
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Detail scorecard 4 pilar, 14 indikator, catatan kualitatif, dan dokumentasi foto terkurasi per kategori
@@ -383,7 +386,7 @@ export default function App() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
                   <div>
                     <h2 className="text-lg font-bold tracking-tight text-slate-900">
-                      04. Analisis Temuan & Suara Mystery Shopper
+                      Analisis Temuan & Suara Mystery Shopper
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Visualisasi Wordcloud dinamis per store dan pencarian catatan verbatim lapangan

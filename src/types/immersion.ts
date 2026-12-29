@@ -6,7 +6,7 @@ export type ScoreBand = 'Excellent' | 'Good / Stabil' | 'Priority Action';
 export type DeltaClassification = 'Membaik' | 'Stabil' | 'Menurun';
 export type PhotoTier = 'Drive Terkurasi' | 'Katalog Fallback' | 'Raw Typeform (Belum Dikurasi)';
 
-export type TabId = 'dashboard' | 'qa';
+export type TabId = 'overview' | 'store-insights' | 'qa';
 
 export type PillarKey = 'readiness' | 'cleanliness' | 'display' | 'service';
 
